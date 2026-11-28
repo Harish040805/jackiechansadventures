@@ -1,9 +1,6 @@
 *** When Asking To Change The Game UI With CLAUDE, Backup All Your HTML, CSS, JS Codes First. Then, Upload Sample Images From JACKE CHAN'S ADVENTURES Cartoon, CLAUDE Can't Perform Effectively Without That. Careful In Changing Code!!! ***
 
-Increase the height of the board "Uncle's Antique Shop" in .sp-mshg class in CSS and add another text below it, same like 2 pots on both sides.
-
-🏺 UNCLE'S ANTIQUE SHOP ⚱️
-🏺 伯父さんの骨董屋 | 大爷的古董店 ⚱️
+Increase the height of the board "Uncle's Antique Shop" in .sp-mshg class in CSS
 
 Tiger talisman UI change issue on working & toggling it concurrently
 
