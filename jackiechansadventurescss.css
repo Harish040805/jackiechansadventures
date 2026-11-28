@@ -175,7 +175,7 @@ hr { margin: 12px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.25);
 .sp-mhr::after { content: ""; position: absolute; top: -12px; right: -6px; width: 26px; height: 16px; background: #b31f30; border: 3px solid #3b2010; border-bottom: none; border-radius: 4px 14px 0 0; }
 .sp-mhr::before { content: ""; position: absolute; top: -12px; left: -6px; width: 26px; height: 16px; background: #b31f30; border: 3px solid #3b2010; border-bottom: none; border-radius: 14px 4px 0 0; }
 .sp-mhs { top: 160px; left: 62px; width: 122px; height: 16px; background: #87b544; border: 3px solid #3b2010; border-radius: 4px; }
-.sp-mhsg { top: 90px; left: 8px; width: 214px; height: 27px; background: #7c5840; border: 3px solid #3b2010; color: #ffe9a8; font: bold 11px sans-serif; text-align: center; line-height: 16px; }
+.sp-mhsg { top: 90px; left: 8px; width: 234px; height: 30px; background: #7c5840; border: 3px solid #3b2010; color: #ffe9a8; font: bold 11px sans-serif; text-align: center; line-height: 16px; }
 .sp-rb { left: 812px; bottom: 0; width: 138px; height: 256px; background: repeating-linear-gradient(0deg, rgba(35,40,84,0.14) 0 2px, transparent 2px 14px), linear-gradient(90deg, #8895e8 0 78%, #6f7dd6 78% 100%); border: 3px solid #232854; z-index: 4; }
 .sp-rb::before { content: ""; position: absolute; top: -42px; left: -14px; width: 166px; height: 44px; background: #5b69c4; border: 3px solid #232854; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 .sp-rba { top: 112px; left: -8px; width: 150px; height: 22px; background: repeating-linear-gradient(90deg, #7987de 0 18px, #aab4f4 18px 36px); border: 3px solid #232854; transform: skewX(15deg); }
