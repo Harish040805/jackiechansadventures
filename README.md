@@ -1,15 +1,12 @@
 *** When Asking To Change The Game UI With CLAUDE, Backup All Your HTML, CSS, JS Codes First. Then, Upload Sample Images From JACKE CHAN'S ADVENTURES Cartoon, CLAUDE Can't Perform Effectively Without That. Careful In Changing Code!!! ***
 
-Increase the height of the board "Uncle's Antique Shop" in .sp-mshg class in CSS
-
 Tiger talisman UI change issue on working & toggling it concurrently
+
+Eng, Jap, Chi Words on boards with white body red border on each house. Also stand alone Jap text (no eng or chi) written from top to bottom.
 
 Sun during day slowly fades before night occurs. Moon during night slowly fades before sun occurs. Small stars along with Moon in night. Don't use emojis for these 3. Match the background change correctly for sun, moon & star's arrival.
 
 Allow Jackie to make manual attacks for on screen button as well as keyboard keys like O for punch K for kick B for block. Random objects like wood on the ground, hanging rope. If B clicked stadning near wood, the wood must block the incoming blade attacks. Normal B can block shadow khan punches, using B only standing near wood can lift wood and block all incoming blades. If Jackie jumps towards a hanging rope and uses B, he must be able to hold the hanging rope and swing to & fro until he use B again. Mechanism same like tarzan game.
-
-Eng, Jap, Chi Words on boards with white body red border on each house 
-Also stand alone Jap text (no eng or chi) written from top to bottom
 
 Occational pair of walls in a random colour duality (but the 2 colors must belong to same family, i.e, #b51f30 & #561e16, #acf7fe & #3e5d70 like that). No wall must come alone. They must come in pairs, i.e, the sequence must follow 2 walls seperated by 10 meters of distance exactly & both walls must be in the same colour when occured, i.e, 2 yellow walls, both in dark yellow borders. In next occurance, 2 green walls, both in dark green borders. It can come in random like the water body that come occasionally but only in pairs. Jackie can climb on them easily, stand in between. 🥷 shouldn't be able to climb. So, Jackie must be safe from 🥷 staying in between the pair of walls. Still, 🦇 can attack him as they fly & not walk like 🥷.
 
