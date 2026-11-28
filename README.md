@@ -2,7 +2,7 @@
 
 Tiger talisman UI change issue on working & toggling it concurrently
 
-Eng, Jap, Chi Words on boards with white body red border on each house. Also stand alone Jap text (no eng or chi) written from top to bottom.
+Eng, Jap, Chi Words on boards with white body, red text, red border or red body, white text, black border on each house. Also stand alone Jap text (no eng or chi) written from top to bottom.
 
 Sun during day slowly fades before night occurs. Moon during night slowly fades before sun occurs. Small stars along with Moon in night. Don't use emojis for these 3. Match the background change correctly for sun, moon & star's arrival.
 
