@@ -234,7 +234,7 @@ hr { margin: 12px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.25);
 #hs-row { display: flex; width: max-content; will-change: transform; }
 #instructions-dialog { display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 90; justify-content: center; align-items: center; }
 #intro-dialog { display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 90; justify-content: center; align-items: center; }
-#jump-hint { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 2px 14px; font-size: 13px; line-height: 1.2; font-weight: bold; color: #fff; background: rgba(0, 0, 0, 0.6); border-radius: 0 0 8px 8px; white-space: nowrap; pointer-events: none; }
+#jump-hint { width: 270px; padding: 6px 10px; font-size: 12px; line-height: 1.4; font-weight: bold; color: #fff; background: rgba(0, 0, 0, 0.6); border-radius: 8px; pointer-events: none; }
 #m { position: absolute; bottom: 100px; left: 0; width: 100vw; height: 350px; white-space: nowrap; will-change: transform; }
 #mask-layer { position: absolute; bottom: 100px; left: 0; width: 100vw; height: calc(100vh - 100px); pointer-events: none; z-index: 2; will-change: transform; }
 #mk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px 6px; }
