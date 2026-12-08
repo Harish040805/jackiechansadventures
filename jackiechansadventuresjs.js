@@ -1337,6 +1337,8 @@ function toggleTigerSplit() {
         character2.invisible = false;
         showChiBanner("Multiplayer ON. Share the Session ID from the Online Co-Op panel.");
         addSparks(character.x, canvas.height - character.y - 35, '#dc2626', 15);
+        document.body.classList.toggle('coop', isSplit);
+        if (!isSplit) document.body.classList.remove('coop-left', 'coop-right');
     } else {
         isSplit = false;
         hp2 = 0;
@@ -1347,6 +1349,8 @@ function toggleTigerSplit() {
         clearTalismanForPlayer(character2);
         addSparks(character.x, canvas.height - character.y - 35, '#2563eb', 15);
         addFloatText("Single Player Mode", character.x, canvas.height - character.y - 65, '#2563eb', 18);
+        document.body.classList.toggle('coop', isSplit);
+        if (!isSplit) document.body.classList.remove('coop-left', 'coop-right');
     }
 }
 let hipCount = 0;
@@ -1397,6 +1401,7 @@ window.addEventListener('keydown', (e) => {
         '1': 'dog', '2': 'dragon', '3': 'horse', '4': 'monkey', '5': 'rat', '6': 'rabbit', '7': 'pig', '8': 'ox', '9': 'rooster', '0': 'sheep', '-': 'snake', '=': 'tiger'
     };
     if (hotkeyMapP1[e.key]) {
+        if (e.key === '=' && e.repeat) return;
         switchTalismanForPlayer(character, hotkeyMapP1[e.key]);
     }
 });
