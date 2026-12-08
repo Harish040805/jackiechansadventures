@@ -1,6 +1,6 @@
 *** When Asking To Change The Game UI With CLAUDE, Backup All Your HTML, CSS, JS Codes First. Then, Upload Sample Images From JACKE CHAN'S ADVENTURES Cartoon, CLAUDE Can't Perform Effectively Without That. Careful In Changing Code!!! ***
 
-Tiger talisman UI change issue on working & toggling it concurrently MAYBE RECTIFIED
+Tiger talisman UI change issue on working & toggling it concurrently sometimes, it goes to right side, sometimes, in the left side. In UI part alone.
 
 Eng, Jap, Chi Words on boards with white body, red text, red border or red body, white text, black border on each house. Also stand alone Jap text (no eng or chi) written from top to bottom.
 
