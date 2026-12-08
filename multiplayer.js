@@ -479,12 +479,12 @@ window.addEventListener('click', e => {
     hostConn.send(Object.assign({ t: 'click' }, hostAim()));
 }, true);
   setInterval(() => {
+    updateLayout();
     if (!isGuest && isSplit !== lastSplit) {
       lastSplit = isSplit;
-      if (isSplit) startHosting(); else stopHosting();
+      try { if (isSplit) startHosting(); else stopHosting(); } catch (e) {}
     }
     $('mp-join').style.display = guestConn ? 'none' : 'block';
-    updateLayout();
   }, 200);
   setScheme('arrows');
   refresh();
