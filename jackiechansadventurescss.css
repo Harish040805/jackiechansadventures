@@ -110,7 +110,7 @@ hr { margin: 12px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.25);
 .hs-w::after { content: ""; position: absolute; top: 36px; left: 0; width: 100%; height: 3px; background: #2b2d24; }
 .hud-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 2px solid #82ccdd; padding-bottom: 3px; margin-bottom: 4px; }
 .hud-title { font-size: 17px; color: #1e3799; }
-.instr-box { position: relative; background: rgba(0,0,0,0.9); color: #fff; max-width: 760px; width: 92%; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 6px 20px rgba(0,0,0,0.6); text-align: center; }
+.instr-box { position: relative; background: rgba(0,0,0,0.9); color: #fff; max-width: 1200px; width: 94%; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 6px 20px rgba(0,0,0,0.6); text-align: center; }
 .instr-grid { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 20px; text-align: left; }
 .instr-head { min-height: 110px; display: flex; align-items: center; justify-content: center; }
 .instr-head .intro-title { margin-bottom: 0; }
@@ -119,9 +119,9 @@ hr { margin: 12px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.25);
 .instr-section { background: rgba(255,255,255,0.08); border-left: 4px solid #0088ff; border-radius: 4px; padding: 10px 14px; }
 .instr-section h3 { font-size: 16px; color: #0088ff; margin-bottom: 4px; }
 .instr-section p { font-size: 14px; line-height: 1.65; margin-bottom: 4px; }
-.intro-box { background: rgba(0,0,0,0.85); color: #fff; max-width: 620px; width: 90%; padding: 26px 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 6px 20px rgba(0,0,0,0.6); text-align: center; }
+.intro-box { background: rgba(0,0,0,0.85); color: #fff; max-width: 1040px; width: 94%; padding: 26px 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 6px 20px rgba(0,0,0,0.6); text-align: center; }
 .intro-box a { color: #60a5fa; font-weight: bold; text-decoration: underline; }
-.intro-box p { font-size: 16px; line-height: 1.7; text-align: left; margin-bottom: 20px; padding-right: 150px; width: calc(100% - 20px); max-height: 60vh; overflow-y: auto; }
+.intro-box p { font-size: 16px; line-height: 1.7; text-align: left; margin-bottom: 20px; padding-right: 120px; width: 100%; max-height: 60vh; overflow-y: auto; }
 .intro-btn-row { display: flex; justify-content: center; align-items: center; gap: 16px; }
 .intro-title { font-size: 26px; font-weight: bold; color: #fff; margin-bottom: 12px; }
 .key-badge { background: #333; color: #ffd700; border: 1px solid #666; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; }
