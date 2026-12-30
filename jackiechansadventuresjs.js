@@ -35,7 +35,7 @@ let hasWon = false;
 const hasSnake = c => !!(c.activeTalismans && c.activeTalismans.snake);
 const SNAKE_ALPHA = 0.12;
 let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-let climbKey = false;
+let c = false;
 let isSplit = false;
 let isGuest = false, remoteP2 = false, gAimX = 0, gAimY = 0;
 function aimPt(chr) {
@@ -1379,14 +1379,14 @@ window.addEventListener('keydown', (e) => {
         return;
     }
     if (isPaused) return;
-    if (e.key === 'Shift') climbKey = true;
+    if (e.key === 'Shift') c = true;
     const dir = moveKey(e);
     if (dir) {
         keysP1[dir] = true;
         if (dir === 'up' && hp > 0 && !character.isFlying && !character.isJumping) {
             character.vy = character.jumpForce;
             character.isJumping = true;
-            if (climbKey) character.climbOn = true;
+            if (c) character.climbOn = true;
             if (!e.repeat) sayHip();
         }
         e.preventDefault();
@@ -1406,7 +1406,7 @@ window.addEventListener('keydown', (e) => {
     }
 });
 window.addEventListener('keyup', (e) => {
-    if (e.key === 'Shift') climbKey = false;
+    if (e.key === 'Shift') c = false;
     const dir = moveKey(e);
     if (dir) keysP1[dir] = false;
 });
