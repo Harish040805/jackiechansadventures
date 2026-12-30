@@ -430,7 +430,7 @@
       if (k === 'u' && !e.repeat && !gk.u && hp2 > 0 && !character2.isFlying && !character2.isJumping) sayHip();
       if (!gk[k]) { gk[k] = true; sendIn(); }
       e.preventDefault();
-    } else if (e.key === 'c' || e.key === 'C') {
+    } else if (e.key === 'Shift') {
       if (!gk.c) { gk.c = true; sendIn(); }
     } else if ((e.key === 'e' || e.key === 'E' || e.key === 'q' || e.key === 'Q') && !e.repeat) {
       guestLaser();
@@ -443,7 +443,7 @@
   window.addEventListener('keyup', e => {
     if (!isGuest) return;
     if (e.target && e.target.tagName === 'INPUT') return;
-    if ((e.key === 'c' || e.key === 'C') && gk.c) { gk.c = false; sendIn(); }
+    if ((e.key === 'Shift') && gk.c) { gk.c = false; sendIn(); }
     const dir = moveKey(e);
     if (dir) {
       const k = DIR[dir];
