@@ -226,14 +226,14 @@ function buildBanishUI() {
         const d = document.createElement('div');
         d.className = 'bo-cell';
         d.title = `${o.n} - ${Math.round(o.x / 1550)} m`;
-        d.innerHTML = `<span>${o.e}</span><span id="bo-s${i}">🟡</span>`;
+        d.innerHTML = `<span id="bo-s${i}" style="filter:brightness(0)">${o.e}</span>`;
         grid.appendChild(d);
     });
 }
 function updateBanishUI() {
     BANISH.forEach((o, i) => {
         const s = document.getElementById('bo-s' + i);
-        if (s) s.textContent = o.got ? '🟢' : '🟡';
+        if (s) s.style.filter = o.got ? 'none' : 'brightness(0)';
     });
 }
 buildBanishUI();
@@ -261,14 +261,14 @@ function buildMaskUI() {
         const d = document.createElement('div');
         d.className = 'bo-cell mk-cell';
         d.title = `Mask ${o.id} - ${Math.round(o.x / 1550)} m`;
-        d.innerHTML = `<span>🎭</span><span id="mk-s${i}">🟡</span>`;
+        d.innerHTML = `<span id="mk-s${i}" style="filter:brightness(0)">🎭</span>`;
         grid.appendChild(d);
     });
 }
 function updateMaskUI() {
     MASKS.forEach((o, i) => {
         const s = document.getElementById('mk-s' + i);
-        if (s) s.textContent = o.got ? '🟢' : '🟡';
+        if (s) s.style.filter = o.got ? 'none' : 'brightness(0)';
         if (o.el) o.el.style.display = o.got ? 'none' : '';
     });
 }
@@ -886,7 +886,7 @@ const HTP_SPEECH = "Aiyaa! Jackie! Captain black have informed me for your safet
   "One more thing! Defeat Shadow Khans for ten points and Bats for fifteen points. Press Q for the Pufferfish Chi Laser, or E for the Lizard Magic Laser. Both fire straight in the direction you face. With the Dragon talisman, click to shoot fireballs at your mouse. With the Pig talisman, an eye laser follows your mouse and destroys enemies it touches. " +
   "One more thing! To use the talismans, press the number keys, the minus key or click the buttons at the bottom. Press again to turn one off. Several can be active at once and each has a timer. One more thing! Dragon and Ox, alone stay on until you turn them off. " +
   "Dog makes you invulnerable. Dragon shoots fireballs. Horse heals twenty health. Monkey transforms you into a Shadow Khan. Rat summons Super Moose. Rabbit gives super speed. Pig fires an eye laser. Ox makes you a giant and halves the damage you take. Rooster gives flight. Sheep sends out an astral spirit. Snake makes you invisible. Lizard and Pufferfish fire a one shot magic laser with Chi magic. " +
-  "One more thing! Find and collect the banishment objects of the demons Shendu, Xiao Fung, Bai Tza, Dai Gui, Tso Lan, Hsi Wu, Tchang Zu, and Po Kong. For Shendu, it's the sword, Xiao Fung, it's the fan, Bai Tza, its the gourd fruit. For Dai Gui, it's the flower and for Tso Lan, its the lotus flower. For Hsi Wu, it's the flute. For Tchang Zu, it's the castanets. At last, for the mountain demon Po Kong, its the drums. Check the board under your health bar. Yellow means not collected yet, and green means collected. Once collected, an object can never be lost to Shadow Khans or bats. " +
+  "One more thing! Find and collect the banishment objects of the demons Shendu, Xiao Fung, Bai Tza, Dai Gui, Tso Lan, Hsi Wu, Tchang Zu, and Po Kong. For Shendu, it's the sword, Xiao Fung, it's the fan, Bai Tza, its the gourd fruit. For Dai Gui, it's the flower and for Tso Lan, its the lotus flower. For Hsi Wu, it's the flute. For Tchang Zu, it's the castanets. At last, for the mountain demon Po Kong, its the drums. Check the board under your health bar to know what banishment objects you have collected and what you did not. Once collected, an object can never be lost to Shadow Khans or bats. " +
   "One more thing! Don't forget to collect the Oni Masks of all the 10 ancient war heads. Dont forget! It's not 9! It's 10! Including Tarakudo's shadow mask. " +
   "One more thing! Press the equals key for the Tiger talisman to open an online session and share the Session I D. Or paste a friend's Session I D in the Online Co-Op box to join. Press equals again to return to single player. " +
   "One more thing! Beware of the water gaps in the ground. Standing in water drains your health, so jump or fly over them. One more thing! You can climb on the roofs of buildings by holding Shift Key and pressing Up or W. A plain Up or W is a normal jump. Press Down or S on a roof to drop to the level below. Shadow Khans could also climb after you. So be careful! One more thing! Avoid the fires on the ground, they hurt you and beware of the hanging logs. A falling log crushes you instantly. Cut the ropes with blades, fireballs or the Pig laser to crush enemies below. So, use the hanging logs wisely to kill the shadow khans and bats. You don't die standing under it! Falling from a high log hurts a lot. One more thing! When the Rooster flight ends high in the air, the fall kills you, so land in time. One more thing! Reach the end of the road, about two hundred and fifty eight meters, to win. You can press P or Escape whenever you want to pause the game. " +
