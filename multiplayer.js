@@ -20,11 +20,11 @@
   let currentHost = '';
   let joinTimer = null, lastSplit = false, lostShown = false;
   let snapTimer = null, inTimer = null;
-  let entId = 1;       
+  let entId = 1;
   let hostW = 0, hostH = 0;
   const ents = { e: new Map(), a: new Map(), f: new Map() };
   const fxQ = [];
-  const gk = { l: false, r: false, u: false, d: false, s: false };
+  const gk = { l: false, r: false, u: false, d: false, c: false };
   const panel = document.createElement('div');
   panel.id = 'mp-panel';
   panel.innerHTML = `
@@ -68,7 +68,7 @@
     $('mp-arrows').classList.toggle('sel', s === 'arrows');
     $('mp-wasd').classList.toggle('sel', s === 'wasd');
     clearInputKeys();
-    gk.l = gk.r = gk.u = gk.d = false;
+    gk.l = gk.r = gk.u = gk.d = gk.c = false;
     if (isGuest) sendIn();
     updateLayout();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -181,15 +181,15 @@
   function onGuestMsg(d) {
     if (!d || isGameOver || isPaused) return;
     if (d.t === 'in') {
-      if (+d.vw > 300 && +d.vw < 10000) { 
-        character2.viewW = +d.vw; 
+      if (+d.vw > 300 && +d.vw < 10000) {
+        character2.viewW = +d.vw;
       }
       const wasUp = keysP2.up;
       keysP2.left = !!d.l; keysP2.right = !!d.r; keysP2.up = !!d.u; keysP2.down = !!d.d;
       gAimX = +d.ax || 0; gAimY = +d.ay || 0;
       if (d.u && !wasUp && isSplit && hp2 > 0 && !character2.isFlying && !character2.isJumping) {
         character2.vy = character2.jumpForce; character2.isJumping = true;
-        if (d.s) character2.climbOn = true;
+        if (d.c) character2.climbOn = true;
       }
     } else if (d.t === 'tal') {
       if (GUEST_TALISMANS.indexOf(d.name) >= 0) switchTalismanForPlayer(character2, d.name);
@@ -458,7 +458,7 @@
     if (!isGuest) return;
     toBuf(e); e.stopImmediatePropagation();
   }, true);
-window.addEventListener('click', e => {
+  window.addEventListener('click', e => {
     if (!isGuest) return;
     if (e.target.closest('#go,#mp-panel,#mp-lost')) return;
     e.stopImmediatePropagation();
@@ -477,7 +477,7 @@ window.addEventListener('click', e => {
     if (e.target.closest('.ui-c')) return;
     toBuf(e);
     hostConn.send(Object.assign({ t: 'click' }, hostAim()));
-}, true);
+  }, true);
   setInterval(() => {
     updateLayout();
     if (!isGuest && isSplit !== lastSplit) {
