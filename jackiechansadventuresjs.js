@@ -1379,7 +1379,7 @@ window.addEventListener('keydown', (e) => {
         return;
     }
     if (isPaused) return;
-    if (e.key === 'c' || e.key === 'C') climbKey = true;
+    if (e.key === 'Shift') climbKey = true;
     const dir = moveKey(e);
     if (dir) {
         keysP1[dir] = true;
@@ -1406,7 +1406,7 @@ window.addEventListener('keydown', (e) => {
     }
 });
 window.addEventListener('keyup', (e) => {
-    if (e.key === 'c' || e.key === 'C') climbKey = false;
+    if (e.key === 'Shift') climbKey = false;
     const dir = moveKey(e);
     if (dir) keysP1[dir] = false;
 });
