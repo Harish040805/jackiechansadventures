@@ -1209,7 +1209,7 @@ function fireStraightLaser(caster, incantation, beamColor = '#00ff66') {
         const ey = enemyCY(e)
         const inFront = facing > 0 ? (e.x >= startX - 25 && e.x <= endX) : (e.x <= startX + 25 && e.x >= endX);
         if (inFront && Math.abs(ey - startY) < (e.height * 0.5 + 24)) {
-            damageKhan(j, 40, '#ff9f43');
+            damageKhan(j, 100, '#ff9f43');
         }
     }
     for (let j = arws.length - 1; j >= 0; j--) {
