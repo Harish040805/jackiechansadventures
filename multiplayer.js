@@ -24,7 +24,7 @@
   let hostW = 0, hostH = 0;
   const ents = { e: new Map(), a: new Map(), f: new Map() };
   const fxQ = [];
-  const gk = { l: false, r: false, u: false, d: false, c: false };
+  const gk = { l: false, r: false, u: false, d: false, s: false };
   const panel = document.createElement('div');
   panel.id = 'mp-panel';
   panel.innerHTML = `
@@ -189,7 +189,7 @@
       gAimX = +d.ax || 0; gAimY = +d.ay || 0;
       if (d.u && !wasUp && isSplit && hp2 > 0 && !character2.isFlying && !character2.isJumping) {
         character2.vy = character2.jumpForce; character2.isJumping = true;
-        if (d.c) character2.climbOn = true;
+        if (d.s) character2.climbOn = true;
       }
     } else if (d.t === 'tal') {
       if (GUEST_TALISMANS.indexOf(d.name) >= 0) switchTalismanForPlayer(character2, d.name);
