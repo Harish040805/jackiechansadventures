@@ -223,7 +223,7 @@
         mk: MASKS.map(o => o.got ? 1 : 0),
         lg: LOGS.map(l => [l.state, r1(l.b), r1(l.endL), r1(l.endR), Math.round((l.rot || 0) * 100) / 100, l.side || 0, r1(l.cL || 0), r1(l.cR || 0)]),
         c1: packChar(character), c2: packChar(character2),
-        e: ems.map(e => [e.id || (e.id = entId++), r1(e.x), r1(e.y), e.fly ? 1 : 0, Math.round(e.anim * 100) / 100, e.facing || -1, e.attacking ? 1 : 0, Math.round((e.rise === undefined ? 1 : e.rise) * 100) / 100, e.moving ? 1 : 0, e.air ? 1 : 0]),
+        e: ems.map(e => [e.id || (e.id = entId++), r1(e.x), r1(e.y), e.fly ? 1 : 0, Math.round(e.anim * 100) / 100, e.facing || -1, e.attacking ? 1 : 0, Math.round((e.rise === undefined ? 1 : e.rise) * 100) / 100, e.moving ? 1 : 0, e.air ? 1 : 0, e.hp ?? 100]),
         a: arws.map(a => [a.id || (a.id = entId++), r1(a.x), r1(a.y), Math.round(a.ang * 100) / 100]),
         f: fbs.map(f => [f.id || (f.id = entId++), r1(f.x), r1(f.y)]),
         mb: magicBeams, ax: Math.round(mx + camX), ay: Math.round(my),
@@ -370,7 +370,7 @@
         c.moose.face = sc.mo[2];
       } else { c.moose = null; }
     });
-    ems = syncList(ents.e, s.e, r => ({ id: r[0], tx: gx(r[1]), ty: r[2], fly: !!r[3], anim: r[4], facing: r[5] || -1, attacking: !!r[6], rise: r[7] === undefined ? 1 : r[7], moving: !!r[8], air: !!r[9] }));
+    ems = syncList(ents.e, s.e, r => ({ id: r[0], tx: gx(r[1]), ty: r[2], fly: !!r[3], anim: r[4], facing: r[5] || -1, attacking: !!r[6], rise: r[7] === undefined ? 1 : r[7], moving: !!r[8], air: !!r[9], hp: r[10] }));
     arws = syncList(ents.a, s.a, r => ({ id: r[0], tx: gx(r[1]), ty: gy(r[2]), ang: r[3] }));
     fbs = syncList(ents.f, s.f, r => ({ id: r[0], tx: gx(r[1]), ty: gy(r[2]), radius: 10 }));
     magicBeams = s.mb.map(bm => Object.assign({}, bm, { startX: gx(bm.startX), endX: gx(bm.endX), startY: gy(bm.startY), endY: gy(bm.endY) }));
