@@ -1209,7 +1209,7 @@ function fireStraightLaser(caster, incantation, beamColor = '#00ff66') {
         const ey = enemyCY(e)
         const inFront = facing > 0 ? (e.x >= startX - 25 && e.x <= endX) : (e.x <= startX + 25 && e.x >= endX);
         if (inFront && Math.abs(ey - startY) < (e.height * 0.5 + 24)) {
-            registerKill(e, ey, beamColor, 15);
+            damageKhan(j, 40, '#ff9f43');
             ems.splice(j, 1);
         }
     }
@@ -1217,7 +1217,7 @@ function fireStraightLaser(caster, incantation, beamColor = '#00ff66') {
         const a = arws[j];
         const inFront = facing > 0 ? (a.x >= startX - 25 && a.x <= endX) : (a.x <= startX + 25 && a.x >= endX);
         if (inFront && Math.abs(a.y - startY) < 25) {
-            addSparks(a.x, a.y, beamColor, 6);
+            damageKhan(j, 40, '#ff9f43');
             arws.splice(j, 1);
         }
     }
@@ -1743,11 +1743,11 @@ function updateMoose(chr, alive) {
     if (target &&
         Math.abs(mo.x - target.x) < MOOSE_W / 2 + target.width * 0.5 + 8 &&
         Math.abs(mo.y - enemyCY(target)) < MOOSE_H / 2 + target.height * 0.5 + 8) {
-        targets.forEach(e => {                       // closest 2 fall together
+        targets.forEach(e => {
             const i = ems.indexOf(e);
-            if (i >= 0) {
-                registerKill(e, enemyCY(e), '#f9d857', 14);
-                ems.splice(i, 1);
+            if (i >= 0 && performance.now() >= (e.mooseAt || 0)) {
+                e.mooseAt = performance.now() + 500;
+                damageKhan(i, 50, '#f9d857');
             }
         });
     }
@@ -1807,9 +1807,9 @@ function updateSpirit(chr, alive) {
         const e = ems[j];
         if (teamMode && e !== target) continue;   // in team mode it only kills its own target
         const ey = enemyCY(e);
-        if (Math.hypot(sp.x - e.x, sp.y - ey) < 30 + e.width * 0.5) {
-            registerKill(e, ey, '#a29bfe', 14);
-            ems.splice(j, 1);
+        if (Math.hypot(sp.x - e.x, sp.y - ey) < 30 + e.width * 0.5 && (e.fly || performance.now() >= (e.spiritAt || 0))) {
+            e.spiritAt = performance.now() + 500;
+            damageKhan(j, 34, '#a29bfe');
         }
     }
 }
@@ -2388,9 +2388,10 @@ function u() {
                 if (en === a.owner || (!en.fly && en.rise < 1)) continue;
                 const eb = enemyBox(en);
                 if (Math.abs(a.x - eb.cx) < eb.hw + 10 && Math.abs(a.y - eb.cy) < eb.hh + 10) {
-                    en.hits = (en.hits || 0) + 1;
                     addSparks(a.x, a.y, '#b0bec5', 6);
-                    if (en.hits >= (en.fly ? 6 : 9)) {
+                    if (en.fly) en.hits = (en.hits || 0) + 1;
+                    else en.hp = (en.hp ?? 100) - 11.2;
+                    if (en.fly ? en.hits >= 6 : en.hp <= 0) {
                         addSparks(en.x, eb.cy, '#ff9f43', 14);
                         ems.splice(j, 1);
                     }
@@ -2443,7 +2444,7 @@ function u() {
                 const e = ems[j];
                 const eyPos = enemyCY(e);
                 if (segHitsBox(ex, ey, mx, my, enemyBox(e), LASER_PAD)) {
-                    registerKill(e, eyPos, '#ff4757', 10);
+                    damageKhan(j, 2 * dt, '#ff4757', 10);
                     ems.splice(j, 1);
                 }
             }
