@@ -1210,14 +1210,13 @@ function fireStraightLaser(caster, incantation, beamColor = '#00ff66') {
         const inFront = facing > 0 ? (e.x >= startX - 25 && e.x <= endX) : (e.x <= startX + 25 && e.x >= endX);
         if (inFront && Math.abs(ey - startY) < (e.height * 0.5 + 24)) {
             damageKhan(j, 40, '#ff9f43');
-            ems.splice(j, 1);
         }
     }
     for (let j = arws.length - 1; j >= 0; j--) {
         const a = arws[j];
         const inFront = facing > 0 ? (a.x >= startX - 25 && a.x <= endX) : (a.x <= startX + 25 && a.x >= endX);
         if (inFront && Math.abs(a.y - startY) < 25) {
-            damageKhan(j, 40, '#ff9f43');
+            addSparks(a.x, a.y, '#ff9f43', 6);
             arws.splice(j, 1);
         }
     }
@@ -2420,8 +2419,7 @@ function u() {
                 const e = ems[j];
                 const ey = enemyCY(e);
                 if (Math.abs(f.x - e.x) < e.width * 0.5 + f.radius && Math.abs(f.y - ey) < e.height * 0.5 + f.radius) {
-                    registerKill(e, ey, '#ff9f43', 14);
-                    ems.splice(j, 1);
+                    damageKhan(j, 50, '#ff9f43');
                     hitEnemy = true;
                     break;
                 }
@@ -2445,7 +2443,6 @@ function u() {
                 const eyPos = enemyCY(e);
                 if (segHitsBox(ex, ey, mx, my, enemyBox(e), LASER_PAD)) {
                     damageKhan(j, 2 * dt, '#ff4757', 10);
-                    ems.splice(j, 1);
                 }
             }
             logLaserCut(ex, ey, mx, my);
