@@ -9,7 +9,7 @@ window.addEventListener('resize', resize);
 resize();
 function clearInputKeys() {
   [keysP1, keysP2].forEach(k => k.left = k.right = k.up = k.down = false);
-  climbKey = false;
+  c = false;
 } 
 window.addEventListener('blur', clearInputKeys);
 const m = document.getElementById('m');
