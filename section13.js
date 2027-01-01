@@ -57,23 +57,32 @@ drawWind = function () {
     baseDrawWind();
 };
 const LIME = 'rgba(0, 255, 0, 0.3)';
+const NET = `repeating-linear-gradient(0deg,transparent 0 11px,${LIME} 11px 12px),repeating-linear-gradient(90deg,transparent 0 19px,${LIME} 19px 20px)`;
 const szGround = document.createElement('div');
-szGround.style.cssText = `position:absolute;left:0;width:${SZ_LEN}px;z-index:2;pointer-events:none;background:${LIME};`;
+szGround.style.cssText = `position:absolute;left:0;width:${SZ_LEN}px;z-index:2;pointer-events:none;background:${NET};box-shadow:inset 0 0 10px ${LIME},0 0 8px ${LIME};`;
 grdEl.after(szGround);
 const baseDrawTerrain = drawTerrain;
 drawTerrain = function () {
     baseDrawTerrain();
     const a = nextZoneX(), b = a + SZ_LEN, H = canvas.height;
     if (a > camX + canvas.width) return;
-    ctx.save();
-    ctx.fillStyle = LIME;
-    ctx.beginPath();
-    ctx.moveTo(a, H);
-    for (let x = a; x < b; x += 4) ctx.lineTo(x, H - groundH(x));
-    ctx.lineTo(b, H - groundH(b));
-    ctx.lineTo(b, H);
-    ctx.fill();
-    ctx.restore();
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(a, H);
+  for (let x = a; x < b; x += 4) ctx.lineTo(x, H - groundH(x));
+  ctx.lineTo(b, H - groundH(b));
+  ctx.lineTo(b, H);
+  ctx.closePath();
+  ctx.clip();
+  ctx.strokeStyle = LIME;
+  ctx.shadowColor = LIME;
+  ctx.shadowBlur = 6;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = a; x <= b; x += 20) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+  for (let y = 0; y <= H; y += 12) { ctx.moveTo(a, y); ctx.lineTo(b, y); }
+  ctx.stroke();
+  ctx.restore();
 };
 const szBanner = document.createElement('div');
 szBanner.style.cssText = 'position:absolute;top:135px;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;white-space:nowrap;font-size:22px;font-weight:bold;color:#32ff32;background:rgba(0,0,0,.8);border:2px solid #32ff32;border-radius:8px;padding:6px 22px;display:none;';
