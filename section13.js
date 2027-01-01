@@ -56,7 +56,7 @@ drawWind = function () {
     ctx.restore();
     baseDrawWind();
 };
-const LIME = 'rgba(0, 255, 0, 0.5)';
+const LIME = 'rgba(0, 255, 0, 0.3)';
 const szGround = document.createElement('div');
 szGround.style.cssText = `position:absolute;left:0;width:${SZ_LEN}px;z-index:2;pointer-events:none;background:${LIME};`;
 grdEl.after(szGround);
