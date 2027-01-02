@@ -860,105 +860,63 @@ function resetGameState() {
   hp = 100; hp2 = 100; isGameOver = false; isPaused = false; pauseStartTime = 0; sgk = 0; ek = 0; dist = 0; prevScore = -1; prevDist = -1; ems = []; arws = []; fbs = []; magicBeams = []; particles = [];
   floatTexts = []; [keysP1, keysP2].forEach(k => k.left = k.right = k.up = k.down = false);
 }
+const SCREENS = ['uncle-dialog', 'uncle-guide', 'intro-dialog', 'instructions-dialog'];
+let screenRun = 0;
+let screenTimer = null;
+let utterances = [];
 function startGame() {
     resetGameState();
     gameStarted = true;
     enemiesActive = false;
     introOpen = true;
-    document.getElementById('uncle-dialog').style.display = 'flex';
-    const startBtn = document.getElementById('uncle-start-btn');
-    startBtn.disabled = true;
-    startBtn.style.opacity = '0.5';
-    startBtn.style.cursor = 'not-allowed';
+    showScreen(0);
+}
+function hideScreens() {
+    screenRun++;
+    clearTimeout(screenTimer);
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(document.getElementById('uncle-speech-text').textContent);
-    const enableNext = () => {
-        startBtn.disabled = false;
-        startBtn.style.opacity = '1';
-        startBtn.style.cursor = 'pointer';
+    SCREENS.forEach(id => document.getElementById(id).style.display = 'none');
+}
+function setReady(btn, ready) {
+    btn.disabled = !ready;
+    btn.style.opacity = ready ? '1' : '0.5';
+    btn.style.cursor = ready ? 'pointer' : 'not-allowed';
+}
+function showScreen(i) {
+    hideScreens();
+    const run = screenRun;
+    const screen = document.getElementById(SCREENS[i]);
+    screen.style.display = 'flex';
+    const next = screen.querySelector('.start-game-class');
+    setReady(next, false);
+    const text = [...screen.querySelectorAll('p')].map(p => p.textContent).join(' ').replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '');
+    const done = () => {
+        if (run === screenRun) setReady(next, true);
     };
-    utter.onend = enableNext;
-    utter.onerror = enableNext;
-    window.speechSynthesis.speak(utter);
+    utterances = text.match(/[^.!?]+[.!?]*/g).filter(s => s.trim()).map(s => new SpeechSynthesisUtterance(s));
+    const last = utterances[utterances.length - 1];
+    last.onend = done;
+    last.onerror = done;
+    utterances.forEach(u => window.speechSynthesis.speak(u));
+    screenTimer = setTimeout(done, text.split(/\s+/).length * 500 + 3000);
 }
-const HTP_SPEECH = "Here is how to play. " +
-  "For movement, choose arrow keys or W A S D in the Controls box on the left. Left and right move you. Up or W jumps, or flies up with the Rooster talisman. Down or S flies down. " +
-  "Defeat Shadow Khans for ten points and Bats for fifteen points. Press Q for the Pufferfish Chi Laser, or E for the Lizard Magic Laser. Both fire straight in the direction you face. Use the buttons below to use the talismans. You may click on them or press the respective keys in the keyboard to activate them. Specific keys call specific talismans. Specific talismans performs specific magic. " +
-  "To use the talismans, press the number keys, the minus key or click the buttons at the bottom. Press again to turn one off. Several can be active at once and each has a timer. Dragon and Ox, alone stay on until you turn them off. " +
-  "Dog makes you invulnerable. Dragon shoots fireballs. Horse heals twenty health. Monkey transforms you into a Shadow Khan. Rat summons Super Moose. Rabbit gives super speed. Pig fires an eye laser. Ox makes you a giant and halves the damage you take. Rooster gives flight. Sheep sends out an astral spirit. Snake makes you invisible. Lizard and Pufferfish fire a one shot magic laser with Chi magic. " +
-  "Find and collect the banishment objects of the demons Shendu, Xiao Fung, Bai Tza, Dai Gui, Tso Lan, Hsi Wu, Tchang Zu, and Po Kong and bring them back. For Shendu, it's the sword, Xiao Fung, it's the fan, Bai Tza, its the gourd fruit. For Dai Gui, it's the flower and for Tso Lan, its the lotus flower. For Hsi Wu, it's the flute. For Tchang Zu, it's the castanets. At last, for the mountain demon Po Kong, its the drums. Check the board under your health bar to know what banishment objects you have collected and what you did not. Once collected, an object can never be lost to Shadow Khans or bats. " +
-  "Collect the Oni Masks of all 10 ancient war heads including Tarakudo's shadow mask. " +
-  "Press the equals key for the Tiger talisman to open an online session and share the Session I D. Or paste a friend's Session I D in the Online Co-Op box to join. Press equals again to return to single player. " +
-  "Beware of the water gaps and fires on the ground, as standing in water or passing through fire drains your health. So jump or fly over them. You can climb on the roofs of buildings by holding Shift Key and pressing Up or W. A plain Up or W is a normal jump. Press Down or S on a roof to drop to the level below. Shadow Khans could also climb after you. So be careful! Beware of the hanging logs, as a falling log crushes you instantly. However, using dog talisman protects you from them temporarily. Cut the ropes with blades, fireballs or the Pig laser to crush enemies below. Use the hanging logs to kill the shadow khans and bats. Be careful Jackie! Standing under it may cause death to you also! However, the dog talisman may protect you from them. Falling from a high log hurts a lot. When the Rooster flight ends high in the air, the fall kills you, so land in time. Each metre earns 1 point. Reach the end of the road, to win the game. The scoreboard tracks kills, distance and collections. Reach the end of the road, about two hundred and fifty eight meters, to win. Press P or Escape button anytime or click the Pause button on the screen to pause the game and then resume. " +
-  "Avoid falling on the silver blades and avoid touching enemies. The game ends when your health reaches zero. The longer you survive, the faster enemies spawn. Uncle have already explained everything to me. All the best!";
-
-function showInstructions() {
-    window.speechSynthesis.cancel();
-    document.getElementById('intro-dialog').style.display = 'none';
-    document.getElementById('instructions-dialog').style.display = 'flex';
-
-    const startBtn = document.getElementById('instructions-start-btn');
-    startBtn.disabled = true;
-    startBtn.style.opacity = '0.5';
-    startBtn.style.cursor = 'not-allowed';
-    const enableStart = () => {
-        startBtn.disabled = false;
-        startBtn.style.opacity = '1';
-        startBtn.style.cursor = 'pointer';
-    };
-    const utter = new SpeechSynthesisUtterance(HTP_SPEECH);
-    utter.onend = enableStart;
-    utter.onerror = enableStart;
-    window.speechSynthesis.speak(utter);
-}
-function showCaptainBlackDialog() {
-    window.speechSynthesis.cancel(); 
-    document.getElementById('uncle-dialog').style.display = 'none'; 
-    document.getElementById('intro-dialog').style.display = 'flex'; 
-    const b = document.getElementById('intro-start-btn'); 
-    b.disabled = true; 
-    b.style.opacity = '0.5'; 
-    b.style.cursor = 'not-allowed'; 
-    const e = () => {
-        b.disabled = false; 
-        b.style.opacity = '1'; 
-        b.style.cursor = 'pointer'; 
-    }; 
-    const u = new SpeechSynthesisUtterance(document.getElementById('intro-speech-text').textContent); 
-    u.onend = e; 
-    u.onerror = e; 
-    window.speechSynthesis.speak(u); 
-} 
-document.getElementById('uncle-start-btn').addEventListener('click', showCaptainBlackDialog); 
-document.getElementById('uncle-skip-btn').addEventListener('click', showCaptainBlackDialog); 
-document.getElementById('intro-start-btn').addEventListener('click', showInstructions); 
-document.getElementById('intro-skip-btn').addEventListener('click', showInstructions); 
 function beginPlay() {
-    window.speechSynthesis.cancel(); 
-    document.getElementById('intro-dialog').style.display = 'none'; 
-    document.getElementById('instructions-dialog').style.display = 'none'; 
-    pauseBtn.style.display = 'block'; 
-    introOpen = false; 
-    enemiesActive = true; 
-    gt = Date.now(); 
-    nextSpawnAt = Date.now() + 1500; 
+    hideScreens();
+    pauseBtn.style.display = 'block';
+    introOpen = false;
+    enemiesActive = true;
+    gt = Date.now();
+    nextSpawnAt = gt + 1500;
 }
-document.getElementById('uncle-start-btn').addEventListener('click', showInstructions); 
-document.getElementById('uncle-skip-btn').addEventListener('click', showInstructions); 
-function beginPlay() {
-    window.speechSynthesis.cancel(); 
-    document.getElementById('uncle-dialog').style.display = 'none'; 
-    document.getElementById('intro-dialog').style.display = 'none'; 
-    document.getElementById('instructions-dialog').style.display = 'none'; 
-    pauseBtn.style.display = 'block'; 
-    introOpen = false; 
-    enemiesActive = true; 
-    gt = Date.now(); 
-    nextSpawnAt = Date.now() + 1500; 
-} 
-document.getElementById('instructions-start-btn').addEventListener('click', beginPlay); 
-document.getElementById('instructions-skip-btn').addEventListener('click', beginPlay); 
-document.getElementById('instructions-skip-btn').onclick = beginPlay;
+window.addEventListener('click', e => {
+    const btn = e.target.closest('.skip-game-class, .start-game-class');
+    if (!btn) return;
+    const i = SCREENS.findIndex(id => document.getElementById(id).contains(btn));
+    if (i < 0) return;
+    e.stopImmediatePropagation();
+    if (i < SCREENS.length - 1) showScreen(i + 1);
+    else beginPlay();
+}, true);
 const getSpawnDelay = () => Math.max(350, 3000 * 0.5 ** (dist / 60) * 0.5 ** ((Date.now() - gt) / 240000));
 const spawnCount = () => Math.min(5, 1 + Math.floor(dist / 50));
 const enemyCap = () => Math.min(40, 5 + Math.floor(dist / 8));
