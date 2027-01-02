@@ -943,20 +943,22 @@ function beginPlay() {
     gt = Date.now(); 
     nextSpawnAt = Date.now() + 1500; 
 }
-document.getElementById('uncle-start-btn').addEventListener('click', showCaptainBlackDialog); 
-document.getElementById('uncle-skip-btn').addEventListener('click', showUncleDialog); 
 document.getElementById('uncle-start-btn').addEventListener('click', showInstructions); 
 document.getElementById('uncle-skip-btn').addEventListener('click', showInstructions); 
 function beginPlay() {
     window.speechSynthesis.cancel(); 
     document.getElementById('uncle-dialog').style.display = 'none'; 
+    document.getElementById('intro-dialog').style.display = 'none'; 
     document.getElementById('instructions-dialog').style.display = 'none'; 
-    pauseBtn.style.display = 'block'; introOpen = false; enemiesActive = true; 
+    pauseBtn.style.display = 'block'; 
+    introOpen = false; 
+    enemiesActive = true; 
     gt = Date.now(); 
     nextSpawnAt = Date.now() + 1500; 
-}
-document.getElementById('instructions-start-btn').addEventListener('click', beginPlay);
-document.getElementById('instructions-skip-btn').addEventListener('click', beginPlay);
+} 
+document.getElementById('instructions-start-btn').addEventListener('click', beginPlay); 
+document.getElementById('instructions-skip-btn').addEventListener('click', beginPlay); 
+document.getElementById('instructions-skip-btn').onclick = beginPlay;
 const getSpawnDelay = () => Math.max(350, 3000 * 0.5 ** (dist / 60) * 0.5 ** ((Date.now() - gt) / 240000));
 const spawnCount = () => Math.min(5, 1 + Math.floor(dist / 50));
 const enemyCap = () => Math.min(40, 5 + Math.floor(dist / 8));
