@@ -232,8 +232,7 @@ hr { margin: 12px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.25);
 #hp2-container { display: none; background-color: #fee2e2; padding: 6px 12px; border-radius: 8px; border: 2px solid #dc2626; width: 270px; }
 #hs-layer { position: absolute; bottom: 94px; left: 0; width: 100vw; height: 420px; overflow: hidden; pointer-events: none; }
 #hs-row { display: flex; width: max-content; will-change: transform; }
-#instructions-dialog { display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 90; justify-content: center; align-items: center; }
-#intro-dialog { display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 90; justify-content: center; align-items: center; }
+#instructions-dialog, #intro-dialog, #uncle-dialog, #uncle-guide { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; justify-content: center; align-items: center; }
 #jump-hint { width: 270px; padding: 6px 10px; font-size: 12px; line-height: 1.4; font-weight: bold; color: #fff; background: rgba(0, 0, 0, 0.6); border-radius: 8px; pointer-events: none; }
 #m { position: absolute; bottom: 100px; left: 0; width: 100vw; height: 350px; white-space: nowrap; will-change: transform; }
 #mask-layer { position: absolute; bottom: 100px; left: 0; width: 100vw; height: calc(100vh - 100px); pointer-events: none; z-index: 2; will-change: transform; }
