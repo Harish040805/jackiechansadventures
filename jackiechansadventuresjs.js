@@ -911,16 +911,35 @@ function showInstructions() {
     utter.onerror = enableStart;
     window.speechSynthesis.speak(utter);
 }
-document.getElementById('intro-start-btn').addEventListener('click', showInstructions);
-document.getElementById('intro-skip-btn').addEventListener('click', showInstructions);
+function showUncleDialog() {
+    window.speechSynthesis.cancel(); 
+    document.getElementById('intro-dialog').style.display = 'none'; 
+    document.getElementById('uncle-dialog').style.display = 'flex'; 
+    const b = document.getElementById('uncle-start-btn'); 
+    b.disabled = true; 
+    b.style.opacity = '0.5'; 
+    b.style.cursor = 'not-allowed'; 
+    const e = () => {
+        b.disabled = false; 
+        b.style.opacity = '1'; 
+        b.style.cursor = 'pointer'; 
+    }; 
+    const u = new SpeechSynthesisUtterance(document.getElementById('uncle-speech-text').textContent); 
+    u.onend = e; 
+    u.onerror = e; 
+    window.speechSynthesis.speak(u); 
+} 
+document.getElementById('intro-start-btn').addEventListener('click', showUncleDialog); 
+document.getElementById('intro-skip-btn').addEventListener('click', showUncleDialog); 
+document.getElementById('uncle-start-btn').addEventListener('click', showInstructions); 
+document.getElementById('uncle-skip-btn').addEventListener('click', showInstructions); 
 function beginPlay() {
-    window.speechSynthesis.cancel();
-    document.getElementById('instructions-dialog').style.display = 'none';
-    pauseBtn.style.display = 'block';
-    introOpen = false;
-    enemiesActive = true;
-    gt = Date.now();
-    nextSpawnAt = Date.now() + 1500;
+    window.speechSynthesis.cancel(); 
+    document.getElementById('uncle-dialog').style.display = 'none'; 
+    document.getElementById('instructions-dialog').style.display = 'none'; 
+    pauseBtn.style.display = 'block'; introOpen = false; enemiesActive = true; 
+    gt = Date.now(); 
+    nextSpawnAt = Date.now() + 1500; 
 }
 document.getElementById('instructions-start-btn').addEventListener('click', beginPlay);
 document.getElementById('instructions-skip-btn').addEventListener('click', beginPlay);
