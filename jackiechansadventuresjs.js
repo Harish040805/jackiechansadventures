@@ -865,13 +865,13 @@ function startGame() {
     gameStarted = true;
     enemiesActive = false;
     introOpen = true;
-    document.getElementById('intro-dialog').style.display = 'flex';
-    const startBtn = document.getElementById('intro-start-btn');
+    document.getElementById('uncle-dialog').style.display = 'flex';
+    const startBtn = document.getElementById('uncle-start-btn');
     startBtn.disabled = true;
     startBtn.style.opacity = '0.5';
     startBtn.style.cursor = 'not-allowed';
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(document.getElementById('intro-speech-text').textContent);
+    const utter = new SpeechSynthesisUtterance(document.getElementById('uncle-speech-text').textContent);
     const enableNext = () => {
         startBtn.disabled = false;
         startBtn.style.opacity = '1';
@@ -911,11 +911,11 @@ function showInstructions() {
     utter.onerror = enableStart;
     window.speechSynthesis.speak(utter);
 }
-function showUncleDialog() {
+function showCaptainBlackDialog() {
     window.speechSynthesis.cancel(); 
-    document.getElementById('intro-dialog').style.display = 'none'; 
-    document.getElementById('uncle-dialog').style.display = 'flex'; 
-    const b = document.getElementById('uncle-start-btn'); 
+    document.getElementById('uncle-dialog').style.display = 'none'; 
+    document.getElementById('intro-dialog').style.display = 'flex'; 
+    const b = document.getElementById('intro-start-btn'); 
     b.disabled = true; 
     b.style.opacity = '0.5'; 
     b.style.cursor = 'not-allowed'; 
@@ -924,13 +924,27 @@ function showUncleDialog() {
         b.style.opacity = '1'; 
         b.style.cursor = 'pointer'; 
     }; 
-    const u = new SpeechSynthesisUtterance(document.getElementById('uncle-speech-text').textContent); 
+    const u = new SpeechSynthesisUtterance(document.getElementById('intro-speech-text').textContent); 
     u.onend = e; 
     u.onerror = e; 
     window.speechSynthesis.speak(u); 
 } 
-document.getElementById('intro-start-btn').addEventListener('click', showUncleDialog); 
-document.getElementById('intro-skip-btn').addEventListener('click', showUncleDialog); 
+document.getElementById('uncle-start-btn').addEventListener('click', showCaptainBlackDialog); 
+document.getElementById('uncle-skip-btn').addEventListener('click', showCaptainBlackDialog); 
+document.getElementById('intro-start-btn').addEventListener('click', showInstructions); 
+document.getElementById('intro-skip-btn').addEventListener('click', showInstructions); 
+function beginPlay() {
+    window.speechSynthesis.cancel(); 
+    document.getElementById('intro-dialog').style.display = 'none'; 
+    document.getElementById('instructions-dialog').style.display = 'none'; 
+    pauseBtn.style.display = 'block'; 
+    introOpen = false; 
+    enemiesActive = true; 
+    gt = Date.now(); 
+    nextSpawnAt = Date.now() + 1500; 
+}
+document.getElementById('uncle-start-btn').addEventListener('click', showCaptainBlackDialog); 
+document.getElementById('uncle-skip-btn').addEventListener('click', showUncleDialog); 
 document.getElementById('uncle-start-btn').addEventListener('click', showInstructions); 
 document.getElementById('uncle-skip-btn').addEventListener('click', showInstructions); 
 function beginPlay() {
