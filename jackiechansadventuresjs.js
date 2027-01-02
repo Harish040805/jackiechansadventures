@@ -2977,8 +2977,39 @@ function drawJackieHead(cx, cy, s, skin, skinShade) {
     ctx.stroke();
     ctx.restore();
 }
+const JACKIE_FACE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="300" viewBox="0 0 260 300"><foreignObject width="260" height="356"><div xmlns="http://www.w3.org/1999/xhtml"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+.b{position:relative;width:260px;height:356px}
+.c{position:absolute;bottom:1px;left:63px;width:127px;height:135px;background:#e9b07d;border:3.5px solid #161314;border-top:none;border-radius:0 0 28px 28px;z-index:2;overflow:hidden}
+.d{position:absolute;top:0;left:-6px;width:124px;height:88px;background:#cb8d57;border-radius:0 0 68% 52%}
+.e{position:absolute;top:32px;left:17px;width:32px;height:54px;border-left:2.5px solid #161314;border-radius:50%;transform:rotate(9deg);opacity:0.72}
+.f{position:absolute;top:32px;right:21px;width:32px;height:54px;border-right:2.5px solid #161314;border-radius:50%;transform:rotate(-11deg);opacity:0.72}
+.g{position:absolute;top:132px;left:14px;width:40px;height:70px;background:#e9b07d;border:3.5px solid #161314;border-radius:50% 22% 28% 58% / 44% 22% 52% 62%;transform:rotate(-13deg);z-index:1}
+.h{position:absolute;top:12px;left:9px;width:19px;height:41px;border:2.4px solid #161314;border-right:none;border-bottom:none;border-radius:50% 0 0 50%}
+.i{position:absolute;top:25px;left:16px;width:12px;height:18px;border-left:2.4px solid #161314;border-top:2.4px solid #161314;border-radius:50%}
+.j{position:absolute;top:130px;right:14px;width:40px;height:70px;background:#e9b07d;border:3.5px solid #161314;border-radius:22% 50% 58% 28% / 22% 44% 62% 52%;transform:rotate(13deg);z-index:1}
+.k{position:absolute;top:12px;right:9px;width:19px;height:41px;border:2.4px solid #161314;border-left:none;border-bottom:none;border-radius:0 50% 50% 0}
+.l{position:absolute;top:25px;right:16px;width:12px;height:18px;border-right:2.4px solid #161314;border-top:2.4px solid #161314;border-radius:50%}
+.m{position:absolute;top:56px;left:45px;width:170px;height:224px;background:#e9b07d;border:3.5px solid #161314;border-radius:45% 45% 39% 43% / 34% 34% 64% 60%;z-index:5;overflow:hidden}
+.n{position:absolute;top:68px;left:12px;width:59px;height:7.5px;background:#161314;border-radius:10px 6px 2px 6px;transform:rotate(4deg)}
+.n::before{content:"";position:absolute;top:-3px;left:0;width:48px;height:8.5px;background:#161314;border-radius:10px 4px 0 0;transform:rotate(3deg)}
+.o{position:absolute;top:68px;right:19px;width:57px;height:7.5px;background:#161314;border-radius:6px 10px 6px 2px;transform:rotate(-4deg)}
+.o::before{content:"";position:absolute;top:-3px;right:0;width:46px;height:8.5px;background:#161314;border-radius:4px 10px 0 0;transform:rotate(-3deg)}
+.p{position:absolute;top:84px;left:24px;width:34px;height:23px;background:#fcfaf7;border:2.5px solid #161314;border-radius:46% 46% 52% 46% / 42% 42% 58% 58%;overflow:hidden;transform:rotate(1.5deg)}
+.q{position:absolute;top:2px;left:12px;width:15px;height:17px;background:#161314;border-radius:50%}
+.r{position:absolute;top:84px;right:28px;width:34px;height:23px;background:#fcfaf7;border:2.5px solid #161314;border-radius:46% 46% 46% 52% / 42% 42% 58% 58%;overflow:hidden;transform:rotate(-1.5deg)}
+.s{position:absolute;top:2px;left:10px;width:15px;height:17px;background:#161314;border-radius:50%}
+.t{position:absolute;top:114px;left:80px;width:17px;height:44px;border-right:3px solid #161314;border-bottom:3px solid #161314;border-radius:0 0 19px 0;transform:rotate(-18deg)}
+.u{position:absolute;top:145px;left:64px;width:25px;height:12.5px;border-bottom:3px solid #161314;border-radius:50%;transform:rotate(6deg)}
+.v{position:absolute;top:160px;left:52px;width:60px;height:25px;border-bottom:3.1px solid #161314;border-radius:0 0 38% 12% / 0 0 50% 52%;transform:rotate(-4deg)}
+.x{position:absolute;top:204px;left:72px;width:24px;height:5.5px;border-top:2.2px solid #161314;border-radius:50%;opacity:0.72}
+.y{position:absolute;top:0;left:26px;width:208px;height:164px;z-index:6}
+.z{position:absolute;top:11px;left:8px;width:212px;height:190px;background:#14171c;border-radius:56% 48% 20% 24% / 76% 68% 34% 28%;border:3.5px solid #161314;clip-path:polygon(16% 3%,53% 0%,29% 5%,19% 13%,32% 6%,67% 0%,46% 8%,74% 5%,100% 18%,81% 15%,93% 19%,99% 26%,100% 49%,90% 35%,76% 25%,95% 50%,68% 32%,92% 53%,36% 35%,38% 57%,29% 46%,24% 60%,20% 73%,19% 59%,13% 53%,7% 62%,12% 72%,9% 76%,19% 100%,10% 100%,0% 80%,0% 45%,0% 20%)}
+.ab{position:absolute;top:49px;left:0;width:50px;height:104px;background:#14171c;border:3px solid #161314;border-radius:65% 20% 45% 45% / 40% 20% 60% 60%;transform:rotate(10deg);clip-path:polygon(9% 71%,6% 46%,0% 20%,8% 16%,19% 19%,13% 14%,22% 14%,17% 10%,28% 12%,59% 16%,29% 100%,6% 100%)}
+.ac{position:absolute;top:100px;right:15px;width:28px;height:80px;background:#14171c;border:3px solid #161314;border-radius:20% 65% 45% 45% / 20% 40% 60% 60%}
+</style><div class="b"><div class="c"><div class="d"></div><div class="e"></div><div class="f"></div></div><div class="g"><div class="h"></div><div class="i"></div></div><div class="j"><div class="k"></div><div class="l"></div></div><div class="m"><div class="n"></div><div class="o"></div><div class="p"><div class="q"></div></div><div class="r"><div class="s"></div></div><div class="t"></div><div class="u"></div><div class="v"></div><div class="x"></div></div><div class="y"><div class="z"></div><div class="ab"></div><div class="ac"></div></div></div></div></foreignObject></svg>`;
 const headImg = new Image();
-headImg.src = 'jackiehead.png';
+headImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(JACKIE_FACE_SVG);
 function drawHuman(chr, label) {
     ctx.save();
     ctx.translate(chr.x, canvas.height - chr.y);
